@@ -25,4 +25,3 @@ dist-ssr
 
 # Large assets — manage separately
 *.zip
-public/frames/
