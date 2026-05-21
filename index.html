@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aura – AI Personal Companion</title>
+    <meta name="description" content="Aura is a holographic AI personal companion that understands you, adapts instantly, and is always present." />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+      <div class="loader">
+        <div class="loader-logo">AURA</div>
+        <div class="loader-bar"><div class="loader-progress" id="loader-progress"></div></div>
+        <div class="loader-text">Initializing experience</div>
+      </div>
+    </div>
+
+    <!-- Fixed Nav -->
+    <nav class="nav">
+      <div class="nav-logo">AURA</div>
+      <ul class="nav-links">
+        <li><a href="#use-cases">Use Cases</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#cta" class="nav-cta">Get Early Access</a></li>
+      </ul>
+    </nav>
+
+    <!--
+      HERO SECTION = the scroll track itself (550vh tall).
+      The canvas is sticky inside it — it pins while the section scrolls.
+      After 550vh, the section ends naturally and page content follows.
+    -->
+    <section class="hero-section" id="hero">
+
+      <!-- Single sticky wrapper -->
+      <div class="hero-sticky">
+
+        <!-- Looping canvas animation -->
+        <canvas id="hero-canvas"></canvas>
+
+        <!-- Copy overlay -->
+        <div class="hero-copy">
+          <p class="hero-eyebrow">AI Personal Companion</p>
+          <h1 class="hero-headline">Meet<br><span class="glow-text">Aura</span></h1>
+          <p class="hero-sub">The holographic AI that lives<br>in your space — not just your screen.</p>
+        </div>
+
+        <!-- Scroll prompt at bottom -->
+        <div class="scroll-prompt" id="scroll-prompt">
+          <p>Scroll to explore</p>
+          <div class="scroll-line"></div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Page content — sits in normal flow AFTER the 550vh hero -->
+    <main class="page-content">
+
+      <!-- 1. Quick Value Strip -->
+      <section class="value-strip" id="value-strip">
+        <div class="value-strip-inner">
+          <div class="value-item" data-animate>
+            <div class="value-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            </div>
+            <h3>Understands You</h3>
+            <p>Learns your patterns, preferences, and priorities over time.</p>
+          </div>
+          <div class="value-divider"></div>
+          <div class="value-item" data-animate data-delay="120">
+            <div class="value-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <h3>Adapts Instantly</h3>
+            <p>Context switches in real-time — work, home, rest, and play.</p>
+          </div>
+          <div class="value-divider"></div>
+          <div class="value-item" data-animate data-delay="240">
+            <div class="value-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+            </div>
+            <h3>Always Present</h3>
+            <p>Holographic presence that exists in your physical environment.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Use Cases -->
+      <section class="use-cases" id="use-cases">
+        <div class="section-header" data-animate>
+          <p class="section-eyebrow">Capabilities</p>
+          <h2>One AI. Every Context.</h2>
+        </div>
+        <div class="use-cases-grid">
+          <div class="use-card" data-animate>
+            <div class="use-card-glow"></div>
+            <div class="use-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+            </div>
+            <h3>Work</h3>
+            <p>Manages your schedule, surfaces priorities, and keeps you in flow — without interruption.</p>
+            <ul class="use-card-list">
+              <li>Smart task management</li>
+              <li>Focus mode &amp; do-not-disturb</li>
+              <li>Meeting summaries</li>
+            </ul>
+          </div>
+          <div class="use-card use-card--active" data-animate data-delay="120">
+            <div class="use-card-glow"></div>
+            <div class="use-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            </div>
+            <h3>Home</h3>
+            <p>Controls your environment, anticipates your mood, and creates the perfect ambient space.</p>
+            <ul class="use-card-list">
+              <li>Ambient lighting control</li>
+              <li>Climate &amp; comfort</li>
+              <li>Routine automation</li>
+            </ul>
+          </div>
+          <div class="use-card" data-animate data-delay="240">
+            <div class="use-card-glow"></div>
+            <div class="use-card-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+            </div>
+            <h3>Music</h3>
+            <p>Reads the room. Plays what you need before you ask. Adapts as your day evolves.</p>
+            <ul class="use-card-list">
+              <li>Mood-aware playlists</li>
+              <li>Spatial audio adaptation</li>
+              <li>Hands-free control</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. AI Interaction Demo -->
+      <section class="interaction-demo" id="experience">
+        <div class="demo-wrapper" data-animate>
+          <div class="section-header">
+            <p class="section-eyebrow">Experience Aura</p>
+            <h2>Ask anything. Get clarity.</h2>
+          </div>
+          <div class="chat-window">
+            <div class="chat-messages" id="chat-messages">
+              <div class="chat-msg aura-msg">
+                <span class="msg-sender">AURA</span>
+                <p>Good evening. Your focus session ends in 12 minutes. Would you like me to prepare a summary?</p>
+              </div>
+            </div>
+            <div class="chat-input-row">
+              <input type="text" id="chat-input" class="chat-input" placeholder="Ask Aura something…" maxlength="120" autocomplete="off" />
+              <button class="chat-send" id="chat-send" aria-label="Send">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. CTA -->
+      <section class="cta-section" id="cta">
+        <div class="cta-glow-orb"></div>
+        <div class="cta-content" data-animate>
+          <p class="section-eyebrow">Early Access</p>
+          <h2 class="cta-headline">The future is<br>already here.</h2>
+          <p class="cta-sub">Join the first wave of people who experience AI<br>the way it was always meant to feel.</p>
+          <a href="#" class="cta-btn">Get Early Access</a>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer-inner">
+          <span class="footer-logo">AURA</span>
+          <span class="footer-copy">© 2025 Aura Technologies. All rights reserved.</span>
+        </div>
+      </footer>
+
+    </main>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
